@@ -75,11 +75,10 @@ const SAMPLES: { [K in TemplateName]: TemplateData[K] } = {
 };
 
 describe("email branding", () => {
-  it("shows the property name and the workspace-style tagline in the header", () => {
+  it("shows the logo, named after the property, and the workspace-style tagline in the header", () => {
     const rendered = renderTemplate("guest.booking_confirmed", SAMPLES["guest.booking_confirmed"], { ...ctx, brand: { propertyName: "Houzzhills", webUrl: "https://houzzhills.test", tagline: "Serviced apartments" } });
-    expect(rendered.html).toContain(">Houzzhills</div>");
+    expect(rendered.html).toMatch(/<img src="https:\/\/houzzhills\.com\/images\/houzzhills-logo-email\.png"[^>]* alt="Houzzhills"/);
     expect(rendered.html).toContain("Serviced apartments");
-    expect(rendered.html).toMatch(/>H<span[^>]*>\.<\/span>/);
     expect(rendered.text.startsWith("HOUZZHILLS")).toBe(true);
   });
 });

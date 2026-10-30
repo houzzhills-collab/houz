@@ -51,7 +51,10 @@ const TONES: Record<Tone, { accent: string; tint: string }> = {
   danger: { accent: "#b0574a", tint: "#fbefec" },
 };
 
-const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
+/** PNG copy of /images/houzzhills-logo.svg: Gmail and Outlook do not display SVG images. */
+const LOGO_URL = "https://houzzhills.com/images/houzzhills-logo-email.png";
+
+const FONT ="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
 const SERIF = "Georgia,'Times New Roman',serif";
 const MONO = "'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace";
 
@@ -156,7 +159,6 @@ function blockText(block: Block): string {
 export function renderEmail(content: EmailContent, brand: Brand): RenderedEmail {
   const tone = TONES[content.tone];
   const name = escapeHtml(brand.propertyName);
-  const initial = escapeHtml(brand.propertyName.trim().charAt(0).toUpperCase() || "H");
   const site = brand.webUrl ? safeUrl(brand.webUrl) : null;
   const year = new Date().getFullYear();
 
@@ -176,11 +178,8 @@ export function renderEmail(content: EmailContent, brand: Brand): RenderedEmail 
     <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;">
       <tr><td style="background:${COLORS.ink};border-radius:14px 14px 0 0;padding:26px 36px;">
         <table role="presentation" cellpadding="0" cellspacing="0"><tr>
-          <td width="42" height="42" align="center" style="width:42px;height:42px;border-radius:11px;background:#2c3946;font:26px/42px ${SERIF};color:#ffffff;">${initial}<span style="color:${COLORS.gold};">.</span></td>
-          <td style="padding-left:14px;">
-            <div style="font:700 14px/1.2 ${FONT};letter-spacing:1.5px;text-transform:uppercase;color:#ffffff;">${name}</div>
-            ${brand.tagline ? `<div style="margin-top:5px;font:600 10px/1.2 ${FONT};letter-spacing:1.6px;text-transform:uppercase;color:${COLORS.gold};">${escapeHtml(brand.tagline)}</div>` : ""}
-          </td>
+          <td width="111" style="width:111px;"><img src="${LOGO_URL}" width="111" height="72" alt="${name}" style="display:block;width:111px;height:72px;border:0;outline:none;text-decoration:none;font:700 14px/1.2 ${FONT};color:#ffffff;"></td>
+          ${brand.tagline ? `<td style="padding-left:18px;font:600 10px/1.2 ${FONT};letter-spacing:1.6px;text-transform:uppercase;color:${COLORS.gold};">${escapeHtml(brand.tagline)}</td>` : ""}
         </tr></table>
       </td></tr>
       <tr><td style="height:3px;line-height:3px;font-size:0;background:${COLORS.gold};">&nbsp;</td></tr>
